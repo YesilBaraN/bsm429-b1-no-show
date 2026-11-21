@@ -1,0 +1,29 @@
+politika,boşa giden randevu,yer bulamayan hasta,toplam maliyet
+yol 1 · sabit oran 10→13,0,636,636.0
+yol 1 · sabit oran 10→12,785,6,791.0
+yol 3 · lojistik ağırlıklı · eşik 0.60,729,563,1292.0
+yol 2 · lojistik · eşik 0.30,1528,140,1668.0
+yol 1 · sabit oran 10→11,2451,0,2451.0
+yol 2 · ağaç · eşik 0.30,0,2552,2552.0
+yol 3 · ağaç ağırlıklı · eşik 0.70,2789,0,2789.0
+yol 3 · lojistik ağırlıklı · eşik 0.70,2852,12,2864.0
+yol 2 · ağaç · eşik 0.40,3565,0,3565.0
+yol 2 · lojistik · eşik 0.40,3645,0,3645.0
+yol 3 · lojistik ağırlıklı · eşik 0.50,0,3960,3960.0
+yol 3 · ağaç ağırlıklı · eşik 0.60,0,4065,4065.0
+yol 2 · lojistik · eşik 0.50,4260,0,4260.0
+yol 2 · lojistik · eşik 0.60,4392,0,4392.0
+yol 2 · lojistik · eşik 0.20,0,4398,4398.0
+yol 2 · lojistik · eşik 0.70,4435,0,4435.0
+yol 2 · ağaç · eşik 0.60,4443,0,4443.0
+yol 2 · ağaç · eşik 0.50,4443,0,4443.0
+taban: fazla randevu yok,4463,0,4463.0
+yol 2 · ağaç · eşik 0.70,4463,0,4463.0
+yol 3 · ağaç ağırlıklı · eşik 0.50,0,6697,6697.0
+yol 2 · ağaç · eşik 0.20,0,7747,7747.0
+yol 3 · lojistik ağırlıklı · eşik 0.40,0,10180,10180.0
+yol 3 · ağaç ağırlıklı · eşik 0.40,0,10645,10645.0
+yol 3 · ağaç ağırlıklı · eşik 0.30,0,10666,10666.0
+yol 3 · ağaç ağırlıklı · eşik 0.20,0,10907,10907.0
+yol 3 · lojistik ağırlıklı · eşik 0.30,0,16127,16127.0
+yol 3 · lojistik ağırlıklı · eşik 0.20,0,17638,17638.0
