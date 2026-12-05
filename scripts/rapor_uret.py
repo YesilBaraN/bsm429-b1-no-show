@@ -206,7 +206,7 @@ P("Veri bir tablo, 110 bin satır, karışık sütunlar, hedef dengesiz (%20 gel
 H2("5.2 Sonuçlar (aynı test kümesi, eşik 0,50)")
 T([["Model", "Doğruluk", "Duyarlılık", "Kesinlik", "F1", "ROC-AUC", "PR-AUC"],
    ["taban: herkes gelir", "0,7981", "0,0000", "0,0000", "0,0000", "0,5000", "0,2019"],
-   ["karar ağacı (derinlik 5)", "0,7982", "0,0025", "0,5500", "0,0049", "0,7196", "0,3354"],
+   ["karar ağacı (derinlik 5)", "0,7982", "0,003", "0,5500", "0,0049", "0,7196", "0,3354"],
    ["lojistik regresyon", "0,7955", "0,0168", "0,3606", "0,0321", "0,6628", "0,3057"],
    ["karar ağacı (ağırlıklı)", "0,6065", "0,7757", "0,3102", "0,4432", "0,7195", "0,3342"],
    ["lojistik (ağırlıklı)", "0,6543", "0,5870", "0,3112", "0,4068", "0,6680", "0,3061"]], [4.6, 2.0, 2.1, 2.0, 1.9, 2.0, 2.0])
@@ -214,7 +214,7 @@ H2("5.3 Açıklanabilirlik: bir kural, insan dilinde")
 P("Ağaç, bekleme süresini en önemli öznitelik buluyor (önem skoru %81, ardından yaş %12,6 ve SMS %2,5). Ölçeklenmiş eşikler ham birime çevrildiğinde (eğitim ortalaması 10,19 gün / 37,1 yaş; "
   "standart sapma 15,28 / 23,08) kural şudur:")
 KUTU("<b>\"Randevu en az 1 gün sonraya verilmiş, hasta 44 yaşın altında ve bekleme 9,5 günden uzunsa model 'gelmeyecek' diyor; çünkü eğitimde bu gruptaki hastaların %37'si gelmemiş (genel %20).\"</b> "
-     "Tersine, aynı gün alınan randevuda 21 yaşın üstü hastaların yalnızca %3,3'ü gelmemiş.")
+     "Tersine, aynı gün alınan randevuda 21 yaşın üstü hastaların yalnızca yaklaşık %3,5'i gelmemiş.")
 P("Lojistik katsayı uçları: SMS_received +0,357, bekleme_gunu +0,372 (gelmeme olasılığını artırır); mahalle katsayıları (örn. SANTOS DUMONT +0,440, JARDIM CAMBURI −0,387) "
   "mahalleye özgü farklar gösterir.")
 
@@ -227,7 +227,7 @@ P("<b>Neden doğruluk değil?</b> \"Herkes gelir\" demek bile %79,8 doğruluk al
 H2("6.1b Karışıklık matrisleri (test, 22.105 satır; pozitif sınıf = gelmedi)")
 T([["Model · eşik", "Gerçek gelen, \"gelir\" dendi (TN)", "Gelen, \"gelmez\" dendi (FP)", "Gelmeyen, \"gelir\" dendi (FN)", "Gelmeyen, \"gelmez\" dendi (TP)", "Duyarlılık", "Kesinlik"],
    ["taban: herkes gelir", "17.642", "0", "4.463", "0", "0,000", "–"],
-   ["karar ağacı · 0,50", "17.633", "9", "4.452", "11", "0,002", "0,550"],
+   ["karar ağacı · 0,50", "17.633", "9", "4.452", "11", "0,003", "0,550"],
    ["lojistik · 0,50", "17.509", "133", "4.388", "75", "0,017", "0,361"],
    ["lojistik · 0,28", "15.124", "2.518", "3.174", "1.289", "0,289", "0,339"],
    ["karar ağacı · 0,32", "14.851", "2.791", "2.886", "1.577", "0,353", "0,361"],
@@ -263,11 +263,12 @@ P("<b>Eğitimden türetilen sabit oran</b> seçildi: en basit, test verisine bak
   "Gün başına yaklaşık 860 randevu var ve günlük gelmeme oranı hep ≈ %20 (27 günde 0,16–0,23). Sabit oran bunu zaten yakalıyor; model hastayı tek tek ayırt etse bile günlük toplamı pek değiştirmiyor. "
   "En iyi model tabanlı politika (Σp, ağaç, 478) sabit orandan (517) yalnızca ≈ 40 puan iyi.")
 H2("c2 duyarlılığı")
-T([["c2 (c1 = 1)", "Tablonun ilk satırı (ilk koşu, 28 satırlık ızgara)", "Maliyet", "Taban"],
-   ["1", "yol 1 · 10→13", "636", "4.463"], ["2", "yol 1 · 10→12", "797", "4.463"],
-   ["3", "yol 1 · 10→12", "803", "4.463"], ["5", "yol 1 · 10→12", "815", "4.463"]], [2.6, 8.2, 2.6, 3.2])
-P("Sonuç c2'ye duyarlı: c2 = 1'de kazanan 10→13, c2 ≥ 2'de 10→12 civarı. c2 = 2 bir varsayımdır. (Bu tablo, eğitimden türetilen oran ve Σp satırları eklenmeden önceki 28 satırlık karar tablosundan hesaplanmıştır; "
-  "güncel 49 satırlık tabloda c2 = 2 için ilk satırlar bölüm 7'deki tabloda verilmiştir.)")
+T([["c2 (c1 = 1)", "Tablonun ilk satırı (49 satırlık güncel tablo)", "Maliyet", "En iyi sabit oran"],
+   ["1", "yol 2 · Σp · ağaç", "311", "10→13 (636)"], ["2", "yol 2 · Σp · ağaç", "478", "10→12 (797)"],
+   ["3", "yol 2 · Σp · ağaç", "645", "10→12 (803)"], ["5", "yol 1 · sabit 10→12", "815", "10→12 (815)"]], [2.6, 6.2, 2.6, 5.2])
+P("Sonuç c2'ye duyarlı. c2 = 1, 2, 3'te ilk iki satır Σp ağaç ve eğitimden türetilen orandır (c2 = 1'de 311 ve 345; c2 = 2'de 478 ve 517; c2 = 3'te 645 ve 689); "
+  "c2 = 5'te sabit 10→12 (815) birinci olur. Yalnız sabit oranlara bakılırsa c2 = 1'de 10→13, c2 ≥ 2'de 10→12 en iyisidir. c2 = 2 bir varsayımdır. "
+  "(Tablo, 49 satırlık güncel karar tablosundan hesaplanmıştır.)")
 H2("Tohum duyarlılığı (bölme + model tohumu; c2 = 2; taban her zaman 4.463)")
 T([["Tohum", "İlk satır (en düşük)", "Yol 1 eğitimden r", "Yol 1 sabit 10→12", "Yol 2 eşik (loj. / ağaç)", "Yol 3 en iyi"],
    ["42", "Σp ağaç 478", "517", "797", "1.688 / 956", "1.035"], ["1", "Σp ağaç 511", "593", "779", "1.683 / 787", "1.826"],
@@ -293,7 +294,7 @@ P("Dürüst not: iki küme arasındaki gelmeme farkı yalnızca 1 puan; 74 mahal
 H1("9 · Anomali tespiti")
 P("<b>Uygulandı.</b> Yaş, bekleme günü ve hasta başına randevu sayısı üzerinde IsolationForest (contamination = 0,01), yalnız eğitim kümesinde: 885 / 88.417 satır işaretlendi. "
   "Temizlikte \"hata mı?\" diye bakmıştık; burada \"keşif mi?\" diye bakıldı.")
-P("885 aykırının 651'i çok randevulu hasta (en az 20 randevu), 223'ü 60 günden uzun bekleyen, 63'ü 85 yaş üstü. <b>Bunlar kayıt hatası gibi durmuyor; gerçek ama nadir durumlar</b> "
+P("885 aykırının 651'i çok randevulu hasta (en az 20 randevu), 223'ü en az 60 gün bekleyen, 63'ü en az 85 yaşında. <b>Bunlar kayıt hatası gibi durmuyor; gerçek ama nadir durumlar</b> "
   "(tekrar kontrole gelen kronik hastalar gibi). Gelmeme oranı aykırılarda %10, diğerlerinde %20; ≥ 20 randevulu hastalarda yalnızca %4: bu hastalar neredeyse hiç kaçırmıyor. "
   "Uyarı: \"hasta başına randevu sayısı\" hastanın gelecekteki randevularını da saydığı için modele <b>girmedi</b> (girerse sızıntı olurdu).")
 

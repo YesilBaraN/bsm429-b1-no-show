@@ -124,7 +124,7 @@ Test günlerinde sonuç (c₁ = 1, c₂ = 2): maliyet **517** (boşa 173 + yer b
 | (Ek) beklenen gelmeyen = olasılıkların toplamı | ağaç | 478 |
 
 **Neden model değil sabit oran?** Gün başına yaklaşık 860 randevu var, yani günlük gelmeme oranı hep ≈ %20 (27 günde 0,16–0,23). Sabit oran bunu zaten yakalıyor; model hastayı tek tek ayırsa bile günlük toplamı pek değiştirmiyor. Model en iyi hâlinde (478) sabit orandan (517) sadece 40 puan iyi; 4 farklı bölmede sıralama değişmiyor ama aralıklar üst üste biniyor (448–520 ve 517–613). Eşik ve sınıf ağırlığı yolları ise bölmeye göre çok oynuyor (örneğin ağaç eşiği 787–1.503).
-**c₂'ye duyarlılık:** c₂ = 1 yaparsak kazanan "10→13" olur; c₂ ≥ 2'de 10→12 civarı. Seçtiğimiz c₂ = 2 bir varsayım ve bunu raporda belirtiyoruz.
+**c₂'ye duyarlılık:** Sabit oranlar arasında c₂ = 1'de 10→13, c₂ ≥ 2'de 10→12 kazanır; tablonun tamamında c₂ = 1–3 için Σp ağaç birinci, eğitimden oran ikinci, c₂ = 5'te sabit 10→12 birinci. Seçtiğimiz c₂ = 2 bir varsayım ve bunu raporda belirtiyoruz.
 
 ---
 

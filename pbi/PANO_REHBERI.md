@@ -66,7 +66,7 @@ SUMX(karar_tablosu, karar_tablosu[bos] + [c2 Değeri] * karar_tablosu[yer])
 
 ## 5 · Sayfa 3 — "Karar tablosu + mahalle kümeleri"
 - **Çubuk grafik (yatay):** Eksen `karar_tablosu[politika]`, Değer `Toplam Maliyet`; Filtre: `Toplam Maliyet` ilk **12**. Taban satırını koyu renkle vurgulayın (Veri renkleri → koşullu).
-- **Dilimleyici:** `c2` (1–5). c₂'yi değiştirince sıralamanın nasıl değiştiğini gösterin (c₂ = 1'de 10→13; c₂ = 2+'ta 10→12; eğitimden oran 1,253 her c₂'de çok iyi).
+- **Dilimleyici:** `c2` (1–5). c₂'yi değiştirince sıralamanın nasıl değiştiğini gösterin (c₂ = 1, 2, 3'te en düşük maliyet Σp ağaç — 311 / 478 / 645 — ikinci eğitimden oran 345 / 517 / 689; c₂ = 5'te sabit 10→12 birinci, 815. Yalnız sabit oranlara bakılırsa c₂ = 1'de 10→13, c₂ ≥ 2'de 10→12).
 - **Dağılım grafiği:** `mahalle_kumeleri` → X `bekleme_ort`, Y `gelmeme_orani`, Renk `kume`, Boyut `randevu`, Ayrıntı `mahalle`.
 - **Tablo:** `kume`, mahalle sayısı (`Count of mahalle`), `Average of gelmeme_orani`.
 - **Metin kutusu (alt):** *"Neye güvenmiyorum: maliyetler tek bölme/seed için; 4 tohumda ilk satır (Σp ağaç) 448–520, eğitimden oran 517–613. Mahalle kümelerinde siluet 0,289 (< 0,30): ayrışma zayıf."*

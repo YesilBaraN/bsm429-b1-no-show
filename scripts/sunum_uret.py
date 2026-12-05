@@ -81,7 +81,7 @@ tablo(s, [["Model", "Doğruluk", "Duyarlılık", "PR-AUC"],
           ["Karar ağacı (derinlik 5)", "0,798", "0,003", "0,335"],
           ["Lojistik regresyon", "0,796", "0,017", "0,306"]], 0.8, 1.5, 7.2, 2.2, [3.4, 1.3, 1.3, 1.2], 16)
 metin(s, 0.8, 4.2, 12, 2.8, ["Ağaçtan kural: \"Randevu ≥ 1 gün sonra, hasta < 44 yaş ve bekleme > 9,5 gün ise model 'gelmeyecek' der; bu grupta gelmeme %37 (genel %20).\"",
-                            "Aynı gün alınan randevuda 21 yaş üstü hastaların yalnızca %3,3'ü gelmiyor."], 19, KOYU)
+                            "Aynı gün alınan randevuda 21 yaş üstü hastaların yalnızca yaklaşık %3,5'i gelmiyor."], 19, KOYU)
 metin(s, 8.4, 1.5, 4.6, 2.4, ["Eşik 0,50'de modeller neredeyse hep \"gelir\" diyor → eşiği kaydırdık."], 17, GRI)
 
 # 6 Üç yol
@@ -95,7 +95,7 @@ madde(s, ["Oran = 1 / (1 − 0,2019) = 1,253 → test verisine bakılmadan",
           "Maliyet 517 (boşa 173 + yer bulamayan 172 × 2); taban 4.463",
           "En iyi model politikası (beklenen gelmeyen Σp): 478 — fark ≈ 40, bölmeye göre oynuyor",
           "Neden model katmıyor? Günde ≈ 860 randevu; günlük gelmeme oranı hep ≈ %20 (0,16–0,23)",
-          "c₂ bir varsayım: c₂ = 1'de 10→13, c₂ ≥ 2'de 10→12 civarı kazanır"], boyut=21)
+          "c₂ bir varsayım: c₂ = 1–3'te Σp ağaç ve eğitimden oran öndedir; c₂ = 5'te sabit 10→12 geçer"], boyut=21)
 
 # 8 Kümeleme ve anomali
 s = slayt("Kümeleme ve anomali: dürüst sonuçlar", "SÜRE 0:45. Söylenecek: Mahalleleri kümeledik, ama silüet 0,29, yani net gruplar yok; mahalleler bir süreklilik. Anomalide ise en uç yüzde bir içinde çok randevulu hastalar çıktı: bunlar neredeyse hiç kaçırmıyor, yani hata değil, gerçek ve nadir durum.", "0:45")

@@ -88,7 +88,7 @@ Eğitim verisinde **bekleme süresine göre gelmeme oranı** (genel ortalama %20
 | 15–30 gün | %32,5 | 13.797 |
 | 30 günden uzun | %33,1 | 8.343 |
 
-Ağacın kuralı: **"Randevu en az 1 gün sonraya verilmiş, hasta 44 yaşın altında ve bekleme 9,5 günden uzunsa model 'gelmeyecek' diyor; çünkü eğitimde bu gruptaki hastaların %37'si gelmemiş (genel %20)."** Tersine, aynı gün alınan randevuda 21 yaşın üstü hastaların yalnızca %3,3'ü gelmemiş.
+Ağacın kuralı: **"Randevu en az 1 gün sonraya verilmiş, hasta 44 yaşın altında ve bekleme 9,5 günden uzunsa model 'gelmeyecek' diyor; çünkü eğitimde bu gruptaki hastaların %37'si gelmemiş (genel %20)."** Tersine, aynı gün alınan randevuda 21 yaşın üstü hastaların yalnızca yaklaşık %3,5'i gelmemiş.
 (Ağaçtaki eşikler ölçeklenmiş z-skorudur; ham güne ve yaşa eğitim ortalaması 10,19 gün / 37,1 yaş ve standart sapması 15,28 / 23,08 ile çevrildi. Yukarıdaki yaprak oranları derinlik-3 ağaçtan, ek deney: `SONUCLAR.md`.)
 """)
 
@@ -124,7 +124,7 @@ Test günlerinde sonuç (c₁ = 1, c₂ = 2): maliyet **517** (boşa 173 + yer b
 
 **Neden model değil sabit oran?** Gün başına yaklaşık 860 randevu var; günlük gelmeme oranı hep ≈ %20 (27 günde 0,16–0,23). Sabit oran bunu zaten yakalıyor; model hastayı tek tek ayırt etse bile günlük toplamı pek değiştirmiyor. En iyi model (478) sabit orandan (517) yalnız ≈ 40 puan iyi; 4 farklı bölmede sabit oran 517–613, en iyi model 448–520: aralıklar üst üste biniyor. Eşik ve sınıf ağırlığı yolları bölmeye göre çok oynuyor (ör. ağaç eşiği 787–1.503).
 
-**c₂'ye duyarlılık:** c₂ = 1 olsaydı sabit oran 10→13 kazanırdı; c₂ ≥ 2'de 10→12 civarı. c₂ = 2 bir varsayım; raporda belirtiyoruz.
+**c₂'ye duyarlılık:** Sabit oranlar arasında c₂ = 1'de 10→13, c₂ ≥ 2'de 10→12 en iyisidir. Tablonun tamamında ise c₂ = 1, 2, 3 için birinci Σp ağaç, ikinci eğitimden türetilen oran; c₂ = 5'te sabit 10→12 (815) birinci olur. c₂ = 2 bir varsayım; raporda belirtiyoruz.
 """)
 
 # ---- Küme tablosu
@@ -146,7 +146,7 @@ cut(39, "TODO — İki seçenek", None, """
 
 # ---- Anomali yorum
 cut(41, "TODO — Aykırı çıkan", None, """
-885 aykırının 651'i çok randevulu hasta (en az 20 randevu), 223'ü 60 günden uzun bekleyen, 63'ü 85 yaş üstü. **Bunlar kayıt hatası gibi durmuyor; gerçek ama nadir durumlar** (tekrar tekrar kontrole gelen kronik hastalar gibi). Gelmeme oranı aykırılarda %10, diğerlerinde %20; özellikle ≥ 20 randevulu hastalarda yalnızca %4: bu hastalar neredeyse hiç kaçırmıyor. Uyarı: "hasta başına randevu sayısı" hastanın gelecekteki randevularını da saydığı için modele **girmedi** (girerse sızıntı olurdu).
+885 aykırının 651'i çok randevulu hasta (en az 20 randevu), 223'ü en az 60 gün bekleyen, 63'ü en az 85 yaşında. **Bunlar kayıt hatası gibi durmuyor; gerçek ama nadir durumlar** (tekrar tekrar kontrole gelen kronik hastalar gibi). Gelmeme oranı aykırılarda %10, diğerlerinde %20; özellikle ≥ 20 randevulu hastalarda yalnızca %4: bu hastalar neredeyse hiç kaçırmıyor. Uyarı: "hasta başına randevu sayısı" hastanın gelecekteki randevularını da saydığı için modele **girmedi** (girerse sızıntı olurdu).
 """)
 
 # ---- Etik
