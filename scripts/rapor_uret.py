@@ -20,8 +20,8 @@ pdfmetrics.registerFontFamily("A", normal="A", bold="A-B", italic="A-I", boldIta
 MAVI = colors.HexColor("#1a3a6b"); GRI = colors.HexColor("#f1f4f8"); CIZGI = colors.HexColor("#c8d0dc")
 S = {
     "p": ParagraphStyle("p", fontName="A", fontSize=10, leading=14, alignment=TA_JUSTIFY, spaceAfter=5),
-    "h1": ParagraphStyle("h1", fontName="A-B", fontSize=15, leading=19, textColor=MAVI, spaceBefore=12, spaceAfter=6),
-    "h2": ParagraphStyle("h2", fontName="A-B", fontSize=11.5, leading=15, textColor=MAVI, spaceBefore=8, spaceAfter=3),
+    "h1": ParagraphStyle("h1", fontName="A-B", fontSize=15, leading=19, textColor=MAVI, spaceBefore=12, spaceAfter=6, keepWithNext=1),
+    "h2": ParagraphStyle("h2", fontName="A-B", fontSize=11.5, leading=15, textColor=MAVI, spaceBefore=8, spaceAfter=3, keepWithNext=1),
     "b": ParagraphStyle("b", fontName="A", fontSize=10, leading=14, leftIndent=14, bulletIndent=3, spaceAfter=2, alignment=TA_JUSTIFY),
     "c": ParagraphStyle("c", fontName="A", fontSize=8.6, leading=11),
     "ch": ParagraphStyle("ch", fontName="A-B", fontSize=8.6, leading=11, textColor=colors.white),
@@ -110,6 +110,10 @@ B(["Poliklinik kapasitesi sabit; yer bulamayan hasta mağdur olur.",
 
 # ================= 2 =================
 H1("2 · Veri anlayışı")
+H2("2.0 Veri kümesi seçimi ve neden bu veri")
+P("Katalogdaki b projesi (Kaggle, Medical Appointment No Shows) seçildi. Neden: (1) 110.527 satır, kümeleme ve çapraz doğrulama için yeterince büyük (yönerge, birkaç yüz satırlık verinin anlamlı sonuç vermediğini söylüyor); "
+  "(2) hazır ve ikili bir hedef sütunu var (<i>No-show</i>), türetmeye gerek yok; (3) karar odaklı bir problem: tahminin doğrudan operasyonel bir karara (aşırı rezervasyon) dönüşmesi; "
+  "(4) sosyal yardım ve mahalle sütunları etik tartışmayı somut kılıyor. Varyant: <b>b1 · Aşırı rezervasyon</b>.")
 H2("2.1 Veri sözlüğü")
 T([["Sütun", "Ne ölçer", "Birim / ölçek", "Eksik işareti", "Not"],
    ["PatientId", "Hasta kimliği", "nominal", "yok", "62.299 farklı hasta; modele girmez"],
@@ -154,13 +158,21 @@ T([["Bulgu", "Sayı", "Karar", "Gerekçe"],
    ["PatientId, AppointmentID", "–", "Modele girmez", "Kimliktir, bilgi taşımaz."],
    ["Ölçekleme", "–", "StandardScaler yalnız sayısallara, Pipeline içinde", "Lojistik regresyon ölçeğe duyarlıdır; aynı Pipeline iki modele de verildi."],
    ["Kodlama", "–", "OneHotEncoder(handle_unknown=ignore)", "Testte görülmemiş mahalle hata vermesin."]], [3.1, 2.4, 4.2, 6.9])
+H2("Doldurma ve ölçekleme gerekçesi: neden medyan, dağılıma bakış")
+P("Eksik/aykırı işaretlenen 6 <i>Age</i> satırı Pipeline içinde <b>medyanla</b> doldurulur. Dağılıma baktık (eğitim kümesi): <i>Age</i> ortalaması 37,1, medyanı 37, çarpıklık katsayısı <b>0,12</b>; yani yaş "
+  "<b>neredeyse simetrik</b>, ortalama ile medyan arasındaki fark ihmal edilebilir. Medyanı yine de seçtik, çünkü ortalamadan farklı olarak 115 gibi uç değerlere dayanıklı; yalnızca 6 satırı doldurduğumuz için sonuç bu seçimden etkilenmiyor. "
+  "<i>bekleme_gunu</i> ise çarpık (çarpıklık <b>2,65</b>; ortalama 10,2 gün, medyan 4 gün) ve eksiği yok, doldurulmuyor. <b>Ölçekleme (StandardScaler)</b> lojistik regresyon için gerekli (ölçeğe duyarlı), karar ağacı için gereksiz ama aynı Pipeline iki modele de verildi. "
+  "Sınırlama: standart ölçekleme <i>bekleme_gunu</i>'nun çarpıklığını gidermez; lojistik için logaritmik dönüşüm denenmedi.")
 H2("3.2 Türetilen öznitelikler: randevudan önce bilinebilir mi?")
 T([["Öznitelik", "Nasıl türedi", "Randevudan önce bilinir mi?"],
    ["bekleme_gunu", "AppointmentDay − ScheduledDay (gün)", "Evet: randevu alınırken belli"],
    ["randevu_gunu", "Randevu günü haftanın günü", "Evet"],
    ["kayit_saati", "ScheduledDay saati", "Evet"],
    ["SMS_received", "Kaynaktaki sütun", "Evet (randevu öncesi hatırlatma); gönderim kuralı bekleme süresine bağlıdır"]], [3.4, 6.2, 7.0])
-P("Hedefe (<i>No-show</i>) ya da randevu sonrasına ait hiçbir sütun öznitelik listesinde yok. Nihai öznitelikler: Age, bekleme_gunu, kayit_saati, Gender, "
+P("<b>Hangi sütunlar randevudan sonra oluşuyor?</b> 14 ham sütunu tek tek okuduk: randevudan <i>sonra</i> oluşan <b>tek sütun hedefin kendisi, <i>No-show</i></b> (hasta geldi mi); "
+  "kalan 13 sütun randevu alınırken ya da öncesinde bellidir (<i>AppointmentDay</i> planlanan gündür, <i>SMS_received</i> randevu öncesi gönderilen hatırlatmadır, hastalık ve sosyal yardım bilgileri kayıt anında vardır). "
+  "<i>No-show</i> modele konursa model cevabı okur ve %99'luk sahte bir doğruluk çıkar; bu yüzden hedef sütun öznitelik listesinin dışında tutulmuştur. Ayrıca randevu gününden önce alınmış görünen 5 satır (bekleme &lt; 0) tutarsız kayıttır, silinmiştir. "
+  "Hedefe (<i>No-show</i>) ya da randevu sonrasına ait hiçbir sütun öznitelik listesinde yok. Nihai öznitelikler: Age, bekleme_gunu, kayit_saati, Gender, "
   "Neighbourhood, randevu_gunu, Hipertension, Diabetes, Alcoholism, Handcap, SMS_received. <b>Scholarship</b> etik gerekçeyle modelden çıkarıldı (bölüm 10).")
 H2("3.3 Sızıntı önlemi: işlem sırası")
 KUTU("<b>Ham veri → (1) eksik envanteri, yalnız bakmak → (2) satır bazlı türetme ve sabit kurallı temizlik</b> (ortalama/medyan/eşik öğrenmez; bölmeden önce olması sızıntı değildir) "
@@ -212,6 +224,17 @@ H2("6.1 Ölçüt seçimi")
 P("<b>Neden doğruluk değil?</b> \"Herkes gelir\" demek bile %79,8 doğruluk alır; doğruluk dengesiz veride bir şey söylemez. Ağaç (%79,82) ve lojistik (%79,55) doğrulukta tabandan ayırt edilemiyor, "
   "ama gelmeyenleri yakalama oranları (duyarlılık) %0,25 ve %1,68. <b>Hangi hata daha pahalı?</b> Yanlış negatif (gelmeyecek hastaya \"gelir\" demek) slotu boşa çıkarır (maliyet 1); "
   "yanlış pozitif (gelecek hastaya \"gelmez\" demek) fazla randevuya yol açar, o hasta yer bulamayabilir (maliyet 2). Bu yüzden model için <b>duyarlılık, kesinlik ve PR-AUC</b>, karar için <b>toplam maliyet</b> raporlandı.")
+H2("6.1b Karışıklık matrisleri (test, 22.105 satır; pozitif sınıf = gelmedi)")
+T([["Model · eşik", "Gerçek gelen, \"gelir\" dendi (TN)", "Gelen, \"gelmez\" dendi (FP)", "Gelmeyen, \"gelir\" dendi (FN)", "Gelmeyen, \"gelmez\" dendi (TP)", "Duyarlılık", "Kesinlik"],
+   ["taban: herkes gelir", "17.642", "0", "4.463", "0", "0,000", "–"],
+   ["karar ağacı · 0,50", "17.633", "9", "4.452", "11", "0,002", "0,550"],
+   ["lojistik · 0,50", "17.509", "133", "4.388", "75", "0,017", "0,361"],
+   ["lojistik · 0,28", "15.124", "2.518", "3.174", "1.289", "0,289", "0,339"],
+   ["karar ağacı · 0,32", "14.851", "2.791", "2.886", "1.577", "0,353", "0,361"],
+   ["ağaç, ağırlıklı · 0,50", "9.944", "7.698", "1.001", "3.462", "0,776", "0,310"],
+   ["lojistik, ağırlıklı · 0,50", "11.843", "5.799", "1.843", "2.620", "0,587", "0,311"]], [3.6, 2.5, 2.3, 2.5, 2.4, 1.7, 1.6])
+P("<b>Yanlış tahminin maliyeti iki yönde:</b> FN (gelmeyecek hastaya \"gelir\" demek) boş slot demektir, maliyeti 1; FP (gelecek hastaya \"gelmez\" demek) fazla randevuyla o hastanın yer bulamaması demektir, maliyeti 2. "
+  "Eşiği düşürmek FN'yi azaltır (daha çok gelmeyeni yakalar) ama FP'yi artırır; örnek: lojistikte 0,50 → 0,28 duyarlılığı 0,017'den 0,289'a çıkarır, yanlış alarmı 133'ten 2.518'e çıkarır.")
 H2("6.2 Çapraz doğrulama ve eğriler")
 T([["5-kat CV (eğitim)", "duyarlılık", "kesinlik", "F1", "ROC-AUC", "PR-AUC"],
    ["karar ağacı", "0,005 ± 0,003", "0,504 ± 0,143", "0,009 ± 0,006", "0,724 ± 0,004", "0,342 ± 0,005"],
@@ -260,6 +283,9 @@ P("k = 2 seçildi (en yüksek siluet); ancak her k için siluet 0,30'un altında
 T([["Küme", "Mahalle", "Gelmeme oranı", "Tek cümlelik tarif", "Önerilen müdahale"],
    ["0", "43", "%20,5", "Daha genç (34,7), sosyal yardım oranı yüksek (%14), randevusu çabuk verilen (7,9 gün) mahalleler", "Gelmeme biraz yüksek: ek hatırlatma (SMS/arama)"],
    ["1", "31", "%19,5", "Daha yaşlı (41,3), sosyal yardım oranı düşük (%4), randevuya uzun beklenen (12,1 gün) mahalleler", "Bekleme uzun: randevudan önce yeniden teyit"]], [1.4, 1.8, 2.2, 6.6, 4.6])
+P("<b>Kümeler 74 nokta üzerinde kuruldu ve farklı yöntemlerde tekrar etmiyor.</b> Aynı 74 mahalle profilinde (5 özellik, standartlaştırılmış, k = 2) K-means'e karşı Ward bağlantılı hiyerarşik kümeleme ile uyum (düzeltilmiş Rand indeksi, ARI) yalnızca <b>0,23</b>, "
+  "Gauss karışım modeliyle <b>0,45</b>, ortalama bağlantılı hiyerarşik kümelemeyle 0,01 (tek mahalleyi ayrı küme yaptı: 73 + 1). ARI = 1 aynı bölünme, ≈ 0 rastgele uyum demektir; "
+  "yani bölünme yönteme göre değişiyor. Bu, düşük siluetle (0,289) birlikte <b>\"bu veride ayrık mahalle segmenti yok\"</b> sonucunu destekler.")
 P("Dürüst not: iki küme arasındaki gelmeme farkı yalnızca 1 puan; 74 mahalle kümeleme için az olduğundan siluet de çok güvenilir bir ölçü değil. Mahalle gelmeme oranları tek tek 0,148–0,292 arasında "
   "(standart sapma 0,029; yalnız şansla beklenen ≈ 0,012): mahalleler gerçekten farklı ama ayrık segment yok, bir süreklilik var.")
 
