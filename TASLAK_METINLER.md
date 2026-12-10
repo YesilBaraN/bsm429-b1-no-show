@@ -1,3 +1,5 @@
+> ⚠ **10 Aralık 2026 notu:** Bu dosya ESKİ taslaktır (seçilen politika "eğitimden oran", 517). Grup kararıyla seçilen politika **newsvendor** (o = 0,807, maliyet 472). Güncel metinler: defter (§ Seçilen politika), `rapor/BSM429_b1_rapor.pdf`, `SONUCLAR.md` en üst bölüm.
+
 # TASLAK METİNLER — defterdeki `TODO`'ların yerine geçecek (onay bekliyor)
 
 Nasıl kullanılır: her başlık defterdeki bir hücrenin adı. Metni okuyun, kendi cümlenize çevirin, onaylayınca deftere işlenir (`TODO` kelimesi o zaman silinir).

@@ -11,6 +11,23 @@
 
 ---
 
+# 🆕 10 Aralık 2026 — değerlendirme sonrası eklemeler (defter 31 kod hücresi, hepsi koştu, hata yok)
+
+Yeni defter hücreleri (sayılar defter çıktısından): **3.3b** saat dilimi · **5.3b** derinlik-5 ağacın yaprak kuralları · **7b** newsvendor · **7c** zamana göre karar tablosu · **7d** bölme türüne duyarlılık · **9b** Scholarship dahil/hariç. `karar_tablosu.csv` (49 satır) **değişmedi** (pbi kopyasıyla aynı).
+
+- **Saat:** kayit_saati 6–21, tepe 07:00 (19.213 kayıt), %99,91'i 06:00–19:59 → saatler yerel mesai saati; dizgedeki `Z` yalnız biçim.
+- **Apriori:** sonucu yalnız {gelmedi} olan 5 kural (lift 1,786 · 1,587 · 1,455 · 1,366 · 1,180). Eski 1,999 lifti "SMS_received, gelmedi" birleşik sonucundandı.
+- **Derinlik-5 ağaç, 32 yaprak:** bekleme ≥ 1 gün, yaş ≤ 44, bekleme > 22 gün, SMS yok → 3.347 hasta, gelmeme %44,2. Aynı gün, yaş ≥ 22, SANTOS DUMONT/SÃO PEDRO/DA PENHA değil → 19.023 hasta, gelmeme %3,1. 0,50 eşiğinde yalnız 3 küçük yaprak (1, 48, 51 hasta) "gelmez" diyor.
+- **Newsvendor (c₂ = 1/2/3/5):** 345 / 472 / 524 / 629. Eğitimden oran 345 / 517 / 689 / 1.033; Σp ağaç 311 / 478 / 645 / 979; en iyi sabit 636 / 797 / 803 / 815. Başa baş (r vs 10→12): c₂ ≈ 3,7.
+- **Zamana göre bölme (ilk 20 gün eğitim, son 7 gün test; 79.792 / 30.730 satır; gelmeme %20,9 → %18,4):** taban 5.649 · sabit 10→12 527 · eğitimden oran r = 1,264: 1.536 · newsvendor 816 · Σp ağaç 1.194 · Σp lojistik 2.224. 1000 randevuda: 183,8 · 17,1 · 50,0 · 26,6 · 38,9 · 72,4 (rastgele bölmede: eğitimden oran 23,4, Σp ağaç 21,6).
+- **PR-AUC (ağaç / lojistik):** rastgele 0,335 / 0,306 · hasta bazlı 0,336 / 0,299 · zamana göre 0,297 / 0,284.
+- **Etik (eşik 0,30):** Scholarship dahil → denme 0,131 / 0,214, duyarlılık 0,227 / 0,345, FPR 0,108 / 0,174; hariç → 0,137 / 0,142, 0,234 / 0,236, 0,113 / 0,114. Test PR-AUC 0,3067 → 0,3057.
+- **Rapor/sunum:** c₂ cümlesi düzeltildi, bölüm numaraları yönergeye çekildi (b1 = 6b, kümeleme 7, anomali 8, etik 9, sonuç 10).
+- **KARAR (10 Aralık, grup): seçilen politika = newsvendor.** K = N × o; o = eğitim günlerinde gelen oranının %66,7'lik (= c₂/(c₁+c₂)) yüzdeliği = **0,8066** → her 10 yere 12,40 randevu. Test (c₂ = 2): boşa **282** + yer bulamayan **95** × 2 = **472** (taban 4.463 → ≈ %89). Defter hücre 7b çıktısı. 4 tohumda (`scripts/tohum_newsvendor.py`): newsvendor **472 / 545 / 557 / 425**, eğitimden oran 517 / 593 / 613 / 517, Σp ağaç 478 / 511 / 520 / 448 (tohum 42 / 1 / 7 / 123). Newsvendor her bölmede eğitimden orandan iyi; Σp ağaçla 2 bölmede iyi, 2'sinde kötü (aralıklar üst üste biner).
+- Eğitimden oran (r = 1,253; 517) karşılaştırma olarak kaldı; bırakılma gerekçesi: c₂ ≈ 3,7'de 10→12'ye yenilir, c₂ = 5'te %76,9 (< %80), zaman bölmesinde 1000 randevuda 23,4 → 50,0. Dürüst not: seçim test sonuçları görüldükten sonra yapıldı; kuralın kendisi kuramdan geliyor.
+
+---
+
 # ⭐ GÜNCEL KOŞU — kararlar uygulandıktan sonra (21.11.2026, 2. koşu)
 
 > Aşağıdaki bölümler (Düzeltmeler, 1–13, Karar önerileri, Sızıntı denetimi) **ilk koşunun** (karar öncesi) sayılarıdır ve kayıt olarak durur.

@@ -74,7 +74,7 @@ SUMX(karar_tablosu, karar_tablosu[bos] + [c2 Değeri] * karar_tablosu[yer])
 ## 6 · Kontrol listesi (kaydetmeden önce)
 - [ ] Sayfa 1 kartları: 110.522 · %20,2.
 - [ ] Bekleme grafiğinde sıralama Aynı gün → 30+ (alfabetik değil).
-- [ ] Karar tablosu grafiğinde taban (4.463) en uzun çubuk; c2 = 2'de eğitimden oran 517.
+- [ ] Karar tablosu grafiğinde taban (4.463) en uzun çubuk; c2 = 2'de eğitimden oran 517. (Seçilen politika newsvendor, maliyet 472, `karar_tablosu.csv`'de yok; defter hücre 7b'dedir. İstenirse metin kutusu olarak panoya eklenebilir.)
 - [ ] Küme sayısı 2 (0 ve 1), 74 mahalle.
 - [ ] Sayfalara başlık: *1 · Veri anlayışı*, *2 · Pivot / OLAP*, *3 · Karar tablosu ve mahalle kümeleri*.
 - [ ] Dosya → Farklı kaydet → `BSM429_b1_pano.pbix` (proje klasörüne).
