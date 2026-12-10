@@ -62,7 +62,7 @@ Amaç: projeyi bağımsız bir gözle puanlamak ve hata/tutarsızlık bulmak (is
 |---|---|
 | `dosyalar/PROJE-yonerge-ve-katalog.pdf` | Puanlamanın dayanağı: ders yönergesi ve proje kataloğu |
 | `dosyalar/BSM429_b1_rapor.pdf` | Rapor (15 sayfa) |
-| `dosyalar/BSM429_b1_sunum.pptx` | 10 dakikalık sunum (11 slayt) |
+| `dosyalar/BSM429_b1_sunum.pptx` | 10 dakikalık sunum (14 slayt) |
 | `dosyalar/BSM429_b1_noshow_defter.ipynb` | Proje defteri, yerel koşu (çıktılarıyla) |
 | `dosyalar/BSM429_b1_noshow_defter_COLAB.ipynb` | Aynı defter, teslim edilen Colab sürümü (çıktılarıyla) |
 | `dosyalar/SONUCLAR.md` | Defter çıktılarından derlenen sayılar |

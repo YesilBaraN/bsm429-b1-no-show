@@ -1,7 +1,7 @@
 # BSM 429 · b1 — Yönerge kontrol listesi (10.12.2026)
 
 Kaynak: `PROJE-yonerge-ve-katalog.pdf` (s. 2–9 yönerge, s. 14–15 b projesi / b1).
-Denetlenen teslimler: `rapor/BSM429_b1_rapor.pdf` (15 s.), `rapor/BSM429_b1_sunum.pptx` (11 slayt),
+Denetlenen teslimler: `rapor/BSM429_b1_rapor.pdf` (15 s.), `rapor/BSM429_b1_sunum.pptx` (14 slayt),
 `BSM429_b1_noshow_defter_COLAB.ipynb` (54 hücre), `BSM429_b1_pano.pbix`, `karar_tablosu.csv`.
 Durum: ✅ karşılığı var · ⚠ var ama not/yan iş · ❌ eksik
 
@@ -11,7 +11,7 @@ Durum: ✅ karşılığı var · ⚠ var ama not/yan iş · ❌ eksik
 | A1 | Python defteri (.ipynb), çalıştırılabilir, bağlantılı | Colab defteri, 54 hücre, 0 hata; rapor kapağında Colab bağlantısı | ✅ |
 | A2 | Power BI raporu (.pbix) | `BSM429_b1_pano.pbix` (3 sayfa) | ⚠ karar tablosu sayfası hâlâ 49 satırlık eski CSV'de; Hakan yenileyecek |
 | A3 | PDF rapor, 10 adım sırasıyla | `rapor/BSM429_b1_rapor.pdf`, bölüm 1–10 sıralı | ✅ |
-| A4 | 10 dk sunum | 11 slayt, süreler toplamı 9:50 | ✅ |
+| A4 | 10 dk sunum | 14 slayt, süreler toplamı 9:50 | ✅ |
 | A5 | Defter ekran görüntüsüyle değiştirilmemiş | Gerçek, çıktılı defter | ✅ |
 | A6 | Grup içi iş bölümü notu (rapor sonu) | "Grup içi iş bölümü": 1–3 Aghakhan, 4–6 Baran, 7–9 Hakan Efe | ✅ |
 | A7 | Yapay zekâ kullanım beyanı (rapor sonu) | "Yapay zekâ kullanım beyanı" bölümü | ✅ |
@@ -76,7 +76,7 @@ Durum: ✅ karşılığı var · ⚠ var ama not/yan iş · ❌ eksik
 | Model + varyant yollarının karşılaştırması | 20 | 6b, 50 satır, c₂ duyarlılığı, 4 tohum, zaman bölmesi | düşük |
 | Değerlendirme doğruluğu (sızıntısız) | 25 | Pipeline, Ek A, ölçüt doğruluk değil | politika seçimi test üzerinde; açıkça yazılı |
 | Yorum, sınırlar, etik | 15 | Bölüm 9–10 dolu, dürüst | düşük |
-| Rapor ve sunum kalitesi | 10 | 15 s. rapor, 11 slayt, konuşma notlu | sunum provası |
+| Rapor ve sunum kalitesi | 10 | 15 s. rapor, 14 slayt, konuşma notlu | sunum provası |
 
 ## F. "Sık yapılan hatalar" taraması (s. 8)
 Kısıt yok yazmak ✗ yapılmadı · Sözlük atlamak ✗ · "Medyanla doldurdum" tek başına ✗ (gerekçeli) · Ölçekleyiciyi bölmeden önce uydurmak ✗ (Pipeline) · Hedeften türeyen sütun ✗ · Zaman serisini rastgele bölmek ✗ (zaman bölmesi de denendi) · Doğruluğu tek ölçüt yapmak ✗ · "Küme 2" demek ✗ · Neye güvenmiyorum boş ✗ · Açıklayamadığımız model ✗ · Çözüm yolu denememek ✗.
