@@ -369,6 +369,13 @@ P("Yapay zekâ aracı olarak <b>Claude (Claude Code)</b> kullanılmıştır: def
   "tekrarlanmıştır: önceki sürümde sayısal çıktılar aynıdır, farklar yalnızca biçimdedir (Drive bağlama mesajı, sayı yazımı). Son eklenen deney hücreleri (5.3b, 7b, 7c, 7d, 9b) yalnızca yerelde çalıştırılmıştır.")
 
 # ================= EK =================
+H1("Ek B · Power BI panosu (OLAP görünümü)")
+P("Pano (<i>BSM429_b1_pano.pbix</i>) üç sayfadır: <b>1 · Veri anlayışı</b> (kartlar: 110.522 randevu, 22.314 gelmeyen, %20,2 oran; bekleme grubu, mahalle ve yaş grafikleri; Gender, Scholarship, SMS_received ve bolme dilimleyicileri), "
+  "<b>2 · Pivot / OLAP</b> ve <b>3 · Karar tablosu ve kümeler</b>. OLAP işlemleri: dilimleyiciler <i>dilim</i> (slice), en kalabalık 10 mahalle filtresi ve gün sütunu <i>zar</i> (dice), matristeki toplam satırı ve sütunu <i>yuvarlama</i> (roll-up) sağlar.")
+IMG("pano_pivot.jpg", 13.5, "Şekil B1. Pivot / OLAP sayfası: en kalabalık 10 mahallede gelmeme oranı, haftanın gününe göre (Power BI ekran görüntüsü).")
+P("<b>Okuma:</b> bu 10 mahallede genel gelmeme oranı %20,1'dir. ITARARÉ (%26,3) ve JESUS DE NAZARETH (%24,4) en yüksek, SANTA MARTHA (%15,8) ve JARDIM DA PENHA (%16,3) en düşüktür. Mahalleler arası fark (%15,8–26,3) gün farkından büyüktür; "
+  "tek tek hücreler (ör. ITARARÉ perşembe %30,4) az randevuya dayandığı için oynaktır. Cumartesi bu 10 mahallede görünmez, çünkü o gün neredeyse hiç randevu yoktur. "
+  "<b>Not:</b> karar tablosu sayfası <i>karar_tablosu.csv</i>'yi (49 satır) gösterir; seçilen newsvendor politikası (472) yalnız defterin 7b hücresindedir, panoda yoktur.")
 H1("Ek A · Sızıntı denetimi (10 soru)")
 T([["#", "Soru", "Cevap"],
    ["1", "train_test_split ilk veri dokunuşu mu?", "Evet; öncesinde yalnız salt-bakma EDA ve satır bazlı kurallar (öğrenme yok). Doldurma/ölçekleme/kodlama bölmeden sonra, Pipeline içinde."],
