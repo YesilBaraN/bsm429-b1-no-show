@@ -359,9 +359,14 @@ B(["<b>Simülasyon geçmiş veriyle:</b> fazla randevu uygulanınca hastaların 
    "<b>Ek deneylerin kaynağı:</b> dört tohumlu tekrar (newsvendor 425–557 / eğitimden oran 517–613 / Σp ağaç 448–520) ve ağaç derinliği deneyi defterde değil, <i>scripts/tohum_newsvendor.py</i>, <i>scripts/tohum2.py</i> ve <i>scripts/ek_deney.py</i> betiklerindedir; küme yöntemi karşılaştırması (ARI) <i>scripts/kume_ek.py</i> ve <i>kume_ek2.py</i>'dedir."])
 
 # ================= İŞ BÖLÜMÜ / YZ =================
+st.append(CondPageBreak(7 * cm))
 H1("Grup içi iş bölümü")
-P("Veri hazırlama, ön işleme, modelleme, değerlendirme, b1 karar tablosu, kümeleme, anomali, etik analiz ve bu raporun yazımı <b>Baran Yeşilyurt</b> tarafından yürütülmüştür.")
-P("<font backColor='#fff3b0'>[Aghakhan Aghayev ve Hakan Efe Tüysüz'ün gerçek katkısı burada yazılmalıdır; yapılan iş yoksa \"bu çalışmaya katkı sunmamıştır\", varsa ne yaptığı belirtilmelidir.]</font>")
+P("Çalışma ardışık üç bölüme ayrılmıştır (yönergenin 10 adımından ilk dokuzu üçer üçer):")
+T([["Üye", "Adımlar", "İçerik"],
+   ["Aghakhan Aghayev (G231210556)", "1–3", "İş problemi ve başarı ölçütü · veri anlayışı · ön işleme"],
+   ["Baran Yeşilyurt (G231210078)", "4–6 (+ 6b)", "Birliktelik kuralları · sınıflandırma · değerlendirme · b1 karar tablosu (6b)"],
+   ["Hakan Efe Tüysüz (B231210098)", "7–9", "Kümeleme · anomali tespiti · etik ve mahremiyet"]], [5.2, 2.4, 9.0])
+P("10. adım (sonuç ve \"neye güvenmiyorum\") ortak yazılmıştır. Sunumda her üye kendi bölümünü anlatır (slaytlarda \"Anlatan\" etiketi vardır).")
 H1("Yapay zekâ kullanım beyanı")
 P("Yapay zekâ aracı olarak <b>Claude (Claude Code)</b> kullanılmıştır: defter iskeleti ve ön işleme Pipeline'ı, defterin gerçek veriyle çalıştırılması, ek deneyler "
   "(ağaç derinliği, tohum tekrarı, alternatif bölmeler), sonuç tablolarının derlenmesi, Power BI için CSV çıktıları ve bu raporun taslağı. <b>Kararları</b> (maliyet oranı, Scholarship'in modelden çıkarılması, "
@@ -387,7 +392,7 @@ T([["#", "Soru", "Cevap"],
    ["7", "Kümeler tek cümleyle tarif edildi, k gerekçeli mi?", "Evet (bölüm 7)."],
    ["8", "Anomali uygulandı mı?", "Evet (bölüm 8)."],
    ["9", "Ağaçtan kural insan diline çevrildi mi?", "Evet (bölüm 5.3, derinlik-5 ağaçtan)."],
-   ["10", "Neye güvenmiyorum, iş bölümü, YZ beyanı dolu mu?", "Neye güvenmiyorum ve YZ beyanı dolu (bölüm 10); iş bölümünde iki üyenin satırı henüz yazılmadı."]], [0.8, 6.4, 9.4])
+   ["10", "Neye güvenmiyorum, iş bölümü, YZ beyanı dolu mu?", "Neye güvenmiyorum ve YZ beyanı dolu (bölüm 10); iş bölümü bölüm bazında yazıldı (1–3 Aghakhan, 4–6 Baran, 7–9 Hakan Efe)."]], [0.8, 6.4, 9.4])
 P("Eğitim verisi dışında hiçbir yerde fit yoktur. Ek sınırlılıklar: politika, eşik, c2 ve mahalle eşiği seçimi test günlerinde yapıldı (iyimserlik, bölüm 10); katmanlı bölmede aynı hasta iki tarafta olabilir (hasta bazlı bölmede etki küçük çıktı); "
   "SMS_received karar anında bilinmeyebilir (bölüm 10).")
 

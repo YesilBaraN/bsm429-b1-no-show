@@ -124,5 +124,11 @@ madde(s, ["Maliyet 4.463 → 472 (≈ %89; zamana göre bölmede ≈ %86): maliy
           "Model PR-AUC'de güçlü değil; günlük toplamda kurala yok denecek kadar az katıyor",
           "Adalet: sosyal yardım sütunu çıkarılınca fark kapandı",
           "Colab defteri ve rapor: teslim paketinde"], boyut=22)
+# Anlatıcı etiketleri (grup bölüşümü: Aghakhan 1–3, Baran 4–6, Hakan Efe 7–9; 10. adım slaytları dağıtıldı)
+ANLATAN = ["Aghakhan", "Aghakhan", "Aghakhan", "Aghakhan", "Baran", "Baran", "Baran", "Hakan Efe", "Hakan Efe", "Hakan Efe", "Aghakhan"]
+assert len(ANLATAN) == len(prs.slides)
+for sl, ad in zip(prs.slides, ANLATAN):
+    metin(sl, 9.3, 6.95, 3.9, 0.4, ["Anlatan: " + ad], 12, GRI, hiza=PP_ALIGN.RIGHT)
+    sl.notes_slide.notes_text_frame.text += "  [Anlatan: " + ad + "]"
 prs.save(CIKTI)
 print("tamam", CIKTI, len(prs.slides))
