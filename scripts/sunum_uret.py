@@ -87,7 +87,8 @@ metin(s, 8.4, 1.5, 4.6, 2.4, ["Eşik 0,50'de modeller neredeyse hep \"gelir\" di
 # 6 Üç yol
 s = slayt("b1: üç çözüm yolu, aynı test günleri, tek tablo", "SÜRE 1:30. Söylenecek: Üç yolu aynı yirmi yedi test gününde denedik. Yol bir sabit oran, yol iki eşik kaydırma, yol üç sınıf ağırlığı. Taban dört bin dört yüz altmış üç. Eşik ve ağırlık yolları bin civarında kaldı; seçtiğimiz newsvendor kuralı dört yüz yetmiş iki.", "1:00")
 s.shapes.add_picture(os.path.join(SEK, "karar.png"), Inches(0.7), Inches(1.4), width=Inches(8.6))
-metin(s, 9.6, 1.8, 3.5, 4.5, ["Yol 1: sabit oran", "Yol 2: eşik kaydırma", "Yol 3: sınıf ağırlığı", "", "Taban 4.463 → seçilen 472 (≈ %89 düşüş)"], 18, KOYU)
+tablo(s, [["Politika", "Maliyet"], ["Taban (fazla randevu yok)", "4.463"], ["Yol 3 · sınıf ağırlığı", "1.035"], ["Yol 2 · eşik kaydırma", "956"],
+          ["Yol 1 · sabit 10→12", "797"], ["Yol 1 · eğitimden oran", "517"], ["Ek · Σp ağaç", "478"], ["Yol 1 · newsvendor (SEÇİLEN)", "472"]], 9.4, 1.5, 3.7, 4.2, [2.6, 1.1], 12)
 
 # 7 Seçilen politika
 s = slayt("Seçtiğimiz politika: her 10 yere ≈ 12,4 randevu", "SÜRE 1:30. Söylenecek: Boş slot bir puan, yer bulamayan hasta iki puan; hastayı kapıda bırakmak daha pahalı. O yüzden ortalamaya göre değil, biraz temkinli ayar yaptık: eğitim günlerinde gelen hasta oranının yüzde 66,7'lik yüzdeliğini aldık; bu iki bölü bir artı iki. Çıkan oran 0,807, yani her 10 yere yaklaşık 12,4 randevu. Oran test verisine bakmadan hesaplandı. Maliyet 472: boşa 282, yer bulamayan 95 kere iki. Taban 4.463, yani yüzde 89 düşüş. En iyi model politikası 478, aradaki fark yok denecek kadar küçük, çünkü günde yaklaşık 820 randevu var ve günlük gelmeme oranı hep yüzde 20 civarı. İlk denediğimiz, yalnız ortalamaya göre oran 517 veriyordu ama c iki 3,7'yi geçince çöküyor; zamana göre bölünce de, yani ilk yirmi gün eğitim son yedi gün test, gelmeme oranı yüzde 20,9'dan 18,4'e kayınca bin randevuda maliyeti 23,4'ten 50'ye çıkarıyor. Seçtiğimiz kural 21,4'ten 26,6'ya: en az kötüleşen o.", "1:30")
@@ -98,8 +99,8 @@ madde(s, ["Oran: eğitim günlerinde gelen oranının %66,7'lik yüzdeliği (= c
           "⚠ Zaman bölmesinde (son 7 gün test) oran %20,9 → %18,4 kayıyor: 1000 randevuda eğitimden oran 23,4 → 50,0, seçtiğimiz kural 21,4 → 26,6"], boyut=19)
 
 # 8 Kümeleme ve anomali
-s = slayt("Kümeleme ve anomali: dürüst sonuçlar", "SÜRE 0:45. Söylenecek: Mahalleleri kümeledik, ama silüet 0,29, yani net gruplar yok; mahalleler bir süreklilik. Anomalide ise en uç yüzde bir içinde çok randevulu hastalar çıktı: bunlar neredeyse hiç kaçırmıyor, yani hata değil, gerçek ve nadir durum.", "0:45")
-madde(s, ["Kümeleme: 74 mahalle, k = 2, siluet 0,289 (< 0,30) → ayrık segment yok, süreklilik var",
+s = slayt("Kümeleme ve anomali: dürüst sonuçlar", "SÜRE 0:45. Söylenecek: Mahalleleri kümeledik, ama silüet 0,29, yani net gruplar yok. Profilde hedeften türeyen bir sütun var; onu çıkarınca silüet 0,345 oluyor ve kümeler neredeyse aynı kalıyor, yani kümeleri hedef belirlemiyor; mahalleler bir süreklilik. Anomalide ise en uç yüzde bir içinde çok randevulu hastalar çıktı: bunlar neredeyse hiç kaçırmıyor, yani hata değil, gerçek ve nadir durum.", "0:45")
+madde(s, ["Kümeleme: 74 mahalle, k = 2, siluet 0,289 (< 0,30) → ayrık segment yok. Hedef kaynaklı sütun çıkarılınca siluet 0,345, kümeler aynı (ARI 0,95)",
           "Kümeler arası gelmeme farkı yalnızca 1 puan (%20,5 vs %19,5)",
           "Anomali (IsolationForest, 885 satır): 651'i ≥ 20 randevulu hasta; bunlarda gelmeme %4 → hata değil, nadir ama gerçek"], boyut=21)
 
@@ -108,7 +109,7 @@ s = slayt("Etik: sosyal yardım sütunu", "SÜRE 1:00. Söylenecek: Sosyal yard�
 tablo(s, [["Lojistik, eşik 0,30", "Scholarship 0", "Scholarship 1"],
           ["Modelde iken: \"gelmeyecek\" denme", "%13,1", "%21,4"],
           ["Çıkarıldıktan sonra", "%13,7", "%14,2"]], 0.8, 1.6, 9.5, 1.8, [4.5, 2.5, 2.5], 17)
-madde(s, ["Fark kapandı, PR-AUC kaybı yalnızca 0,001", "Seçilen politika modelsiz → kimseye tek tek damga yok", "Model planlama aracıdır, hastayı reddetme aracı değildir (KVKK md. 6)"], y=3.9, boyut=20)
+madde(s, ["Fark kapandı (bu bölmede, 0,30 eşiğinde), PR-AUC kaybı yalnızca 0,001", "Seçilen politika modelsiz → kimseye tek tek damga yok", "Model planlama aracıdır, hastayı reddetme aracı değildir (KVKK md. 6)"], y=3.9, boyut=20)
 
 # 10 Neye güvenmiyorum
 s = slayt("Neye güvenmiyorum", "SÜRE 1:15. Söylenecek maddeler: simülasyon geçmiş veriyle yapıldı; sonuçlar bölmeye göre oynuyor; SMS rastgele dağıtılmamış; tek şehir üç ay; kümeler zayıf; zamana göre bölünce ağaç düşüyor ve oran kayıyor (seçtiğimiz kural en az kötüleşiyor); eşik, oran ve c iki seçimini test günlerinde yaptık, bu biraz iyimser; SMS karar anında bilinmeyebilir.", "1:00")

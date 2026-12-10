@@ -70,7 +70,7 @@ st.append(Paragraph("Hastane Randevu No-show Tahmini", S["k1"])); SP(8)
 st.append(Paragraph("Varyant b1 · Aşırı Rezervasyon", S["k2"])); SP(60)
 st.append(Paragraph("Sakarya Üniversitesi", S["k3"]))
 st.append(Paragraph("Grup: Aghakhan Aghayev (G231210556) · Baran Yeşilyurt (G231210078) · Hakan Efe Tüysüz (B231210098)", S["k3"])); SP(50)
-st.append(Paragraph("<b>Colab defteri:</b> https://colab.research.google.com/drive/1ZkDiUEscX5ltnGqmvWuySG_75GvVuWvl", S["c"]))
+st.append(Paragraph("<b>Colab defteri:</b> https://colab.research.google.com/drive/1PynKYdpX3c5MfjkXkIaL3L1AQxBDmu1H", S["c"]))
 st.append(Paragraph("<b>Veri:</b> Kaggle, Medical Appointment No Shows (KaggleV2-May-2016.csv, 110.527 satır × 14 sütun)", S["c"]))
 st.append(PageBreak())
 
@@ -181,7 +181,7 @@ H2("3.3 Sızıntı önlemi: işlem sırası")
 KUTU("<b>Ham veri → (1) eksik envanteri, yalnız bakmak → (2) satır bazlı türetme ve sabit kurallı temizlik</b> (ortalama/medyan/eşik öğrenmez; bölmeden önce olması sızıntı değildir) "
      "→ <b>(3) eğitim/test bölmesi</b> (katmanlı, test %20, tohum 42; ilk \"öğrenen\" adımdan önce) → <b>(4) Pipeline</b>: medyanla doldurma, ölçekleme, one-hot yalnızca eğitim katında öğrenilir "
      "→ (5) model ve çapraz doğrulama (Pipeline her katmanda yeniden fit edilir).<br/>Kural: bu çalışmada <i>fit</i> yalnızca eğitim verisinde ve Pipeline içinde geçer; "
-     "istisna, eğitimden çıkan mahalle profilinde denetimsiz kümeleme ve aykırı değer analizidir (hedef ve test kullanılmaz).")
+     "istisna, eğitimden çıkan mahalle profilinde denetimsiz kümeleme ve aykırı değer analizidir (öğrenmeye etiket verilmez; yalnız kümeleme profilindeki gelmeme oranı eğitim kümesinde hedeften türer, test kullanılmaz).")
 
 # ================= 4 =================
 H1("4 · Denetimsiz analiz: birliktelik kuralları")
@@ -300,8 +300,11 @@ H1("7 · Kümeleme: mahalle profilleri")
 P("Analiz birimi mahalle (eğitimde ≥ 100 randevulu 74 mahalle; <i>Neighbourhood</i> randevunun gerçekleştiği sağlık biriminin mahallesidir, yani kümeler \"hasta mahalleleri\" değil \"sağlık birimlerinin hasta profilleri\"dir). Profil: gelmeme oranı, yaş ortalaması, SMS oranı, sosyal yardım oranı, ortalama bekleme (yalnız eğitim kümesinden, "
   "betimleyici; modele girmez). K-means, k seçimi dirsek ve siluetle yapıldı.")
 IMG("kume_secimi.png", 13.5, "Şekil 5. Dirsek (atalet) ve siluet eğrileri. Siluet: k=2 0,289 · k=3 0,249 · k=4 0,229 · k=5 0,213 · k=6 0,224 · k=7 0,235 · k=8 0,216.")
-P("k = 2 seçildi (en yüksek siluet); ancak her k için siluet 0,30'un altında: <b>mahalleler net gruplara ayrılmıyor</b>.")
-T([["Küme", "Mahalle", "Gelmeme oranı", "Tek cümlelik tarif", "Önerilen müdahale"],
+P("k = 2 seçildi (en yüksek siluet); ancak her k için siluet 0,30'un altında: <b>mahalleler net gruplara ayrılmıyor</b>. "
+  "<b>Önemli:</b> bu kümeleme \"hedefsiz\" değildir. Profilin beş sütunundan biri (mahalle gelmeme oranı) eğitim kümesinde hedeften türer; öğrenme sırasında etiket verilmez, test kullanılmaz. "
+  "<b>Duyarlılık</b> (<i>scripts/kume_ek3.py</i>): bu sütun çıkarılırsa (4 özellik) k = 2 siluet 0,345 olur, kümeler 42 / 32 mahalle çıkar ve defterdeki kümelerle uyum ARI 0,946'dır; yani kümeleri hedef oranı belirlemiyor, yaş, bekleme ve sosyal yardım belirliyor. Küme başına müdahale önerileri veriyle doğrulanmış etki değil, hipotezdir (SMS'in etkisi bu veriyle ölçülemiyor).")
+st.append(CondPageBreak(5 * cm))
+T([["Küme", "Mahalle", "Gelmeme oranı", "Tek cümlelik tarif", "Önerilen müdahale (hipotez)"],
    ["0", "43", "%20,5", "Daha genç (34,7), sosyal yardım oranı yüksek (%14), randevusu çabuk verilen (7,9 gün) mahalleler", "Gelmeme biraz yüksek: ek hatırlatma (SMS/arama)"],
    ["1", "31", "%19,5", "Daha yaşlı (41,3), sosyal yardım oranı düşük (%4), randevuya uzun beklenen (12,1 gün) mahalleler", "Bekleme uzun: randevudan önce yeniden teyit"]], [1.4, 1.8, 2.2, 6.6, 4.6])
 P("<b>Kümeler 74 nokta üzerinde kuruldu ve farklı yöntemlerde tekrar etmiyor.</b> Aynı 74 mahalle profilinde (5 özellik, standartlaştırılmış, k = 2) K-means'e karşı Ward bağlantılı hiyerarşik kümeleme ile uyum (düzeltilmiş Rand indeksi, ARI) yalnızca <b>0,23</b>, "
@@ -329,7 +332,7 @@ T([["Model (eşik)", "Scholarship", "n", "Gerçek gelmeme", "\"Gelmeyecek\" denm
    ["güncel model (0,28)", "0", "19.948", "0,198", "0,171", "0,287", "0,142"],
    ["", "1", "2.157", "0,234", "0,186", "0,301", "0,151"]], [5.0, 1.8, 1.5, 2.2, 2.4, 1.9, 1.8])
 B(["Sosyal yardım alanlara \"gelmeyecek\" denme oranı <b>1,6 kat</b> yüksekti (0,214 vs 0,131) ve yanlış alarm oranı 0,174 vs 0,108: aşırı rezervasyon onlara uygulansa yer bulamama riski yapısal olarak daha yüksek olurdu.",
-   "Bu yüzden <b>Scholarship modelden çıkarıldı</b>: fark kapandı (0,142 vs 0,137), test PR-AUC yalnız 0,001 düştü (0,3067 → 0,3057). Mahalle üzerinden dolaylı öğrenme ölçüldü: fark kapandığına göre küçük.",
+   "Bu yüzden <b>Scholarship modelden çıkarıldı</b>: fark kapandı (0,142 vs 0,137; bu test bölmesinde ve tek eşikte, 0,30), test PR-AUC yalnız 0,001 düştü (0,3067 → 0,3057). Mahalle üzerinden dolaylı öğrenme ölçüldü: fark kapandığına göre küçük.",
    "<b>Aşırı rezervasyonun bedelini kim ödüyor?</b> Yer bulamayan hasta rastgele biri değildir; o gün geç gelen hastadır (uzaktan gelen, toplu taşımaya bağlı, yaşlı olabilir). Politika modelsiz olsa bile bu hastalar yükü taşır. "
    "Veride varış saati ve ulaşım bilgisi yok, bu yüzden etkiyi ölçemiyoruz, yalnız not düşüyoruz. Azaltma önerisi: yer bulamayan hastaya aynı gün/ertesi gün öncelikli yeniden randevu; fazla randevuyu yalnızca uzun bekleyen (gelmeme %33) randevulara uygulamak.",
    "<b>Seçilen politika modelsiz</b> (newsvendor; eğitimden hesaplanan oran): kimseye tek tek \"güvenilmez hasta\" damgası yok. Cinsiyet farkı küçük (0,176 vs 0,165).",
@@ -342,16 +345,16 @@ B(["<b>En belirleyici şey bekleme süresi:</b> aynı gün %4,6, 1–7 gün %24,
    "<b>Doğruluk yanıltıcı:</b> \"herkes gelir\" %79,8; modelin gerçek gücü PR-AUC'de (0,31–0,34, tahmin tabanı 0,20).",
    "<b>Fazla randevu vermek işe yarıyor:</b> rastgele bölmede maliyet 4.463 → 472 (≈ %89), oran ≈ 12,4 randevu / 10 yer (newsvendor). Zamana göre bölmede 5.649 → 816 (≈ %86); eğitimden oran kullansaydık 1.536 (≈ %73) olurdu.",
    "<b>Model sabit orana az katıyor:</b> en iyi model (Σp ağaç) 478, newsvendor 472; 4 bölmede newsvendor 425–557, en iyi model 448–520: aralıklar üst üste biniyor. Newsvendor, eğitimden orandan (517–613) her bölmede daha iyi.",
-   "<b>Sosyal yardım sütunu modelden çıkarılınca adalet farkı kapandı;</b> kayıp yalnızca 0,001 PR-AUC."])
+   "<b>Sosyal yardım sütunu modelden çıkarılınca adalet farkı kapandı</b> (bu test bölmesinde ve tek eşikte; başka dönem veya alt grup için güvence değil); kayıp yalnızca 0,001 PR-AUC."])
 H2("Neye güvenmiyorum")
 B(["<b>Simülasyon geçmiş veriyle:</b> fazla randevu uygulanınca hastaların davranışı değişebilir (\"nasılsa fazla veriyorlar\" diye gelmeyenler artabilir).",
    "<b>Sonuçlar bölmeye göre oynuyor:</b> 4 bölmede seçilen politika (newsvendor) 425–557 (eğitimden oran 517–613), en iyi model 448–520, eşik yolları 787–1.691. Gün başına bazen yalnızca 5 test randevusu var (Cumartesi).",
    "<b>SMS'e güvenmiyoruz:</b> uzun bekleyenlerde SMS alanlar %29,4, almayanlar %36,0 gelmiyor; ama SMS rastgele dağıtılmamış, \"SMS işe yarıyor\" demiyoruz.",
    "<b>Tek şehir, 3 ay, 2016:</b> başka hastaneye taşınmaz.",
-   "<b>Mahalle kümeleri 74 noktada,</b> siluet 0,289 (&lt; 0,30): kümeler bulgu değil, betimleme.",
+   "<b>Mahalle kümeleri 74 noktada,</b> siluet 0,289 (&lt; 0,30): kümeler bulgu değil, betimleme. Profil hedef kaynaklı bir sütun içeriyor; çıkarılınca siluet 0,345, kümeler aynı (ARI 0,946).",
    "<b>Bölme türü (defter hücre 7d):</b> katmanlı rastgele bölmede 10.436 hasta hem eğitimde hem testte; hasta bazlı bölmede sonuç neredeyse aynı (ağaç PR-AUC 0,335 → 0,336; lojistik 0,306 → 0,299). "
    "Zamana göre bölmede ikisi de düşüyor (ağaç 0,297; lojistik 0,284): model başka döneme taşındığında zayıflıyor. Üstelik test dönemindeki gelmeme oranı %18,4, eğitim dönemindeki %20,9: oran kayıyor; zaman bölmesinde 1000 randevuda newsvendor 26,6, eğitimden oran 50,0: newsvendor da kötüleşiyor, ama en az (bölüm 6b).",
-   "<b>Test üzerinde seçim:</b> eşik ızgarası, oran listesi, c2 ve MAHALLE_MIN_SIKLIK test sonuçlarına bakılarak ayarlandı; en iyi satırın maliyeti biraz iyimser. Seçilen kural (newsvendor) eğitimden türetildiği için eşik/oran ızgarasından etkilenmiyor, "
+   "<b>Test üzerinde seçim</b> (472 bu testte gözlenen değerdir; ayrı bir doğrulama kümesi yok): eşik ızgarası, oran listesi, c2 ve MAHALLE_MIN_SIKLIK test sonuçlarına bakılarak ayarlandı; en iyi satırın maliyeti biraz iyimser. Seçilen kural (newsvendor) eğitimden türetildiği için eşik/oran ızgarasından etkilenmiyor, "
    "ama onu (eğitimden oran yerine) seçme kararımız test sonuçlarını gördükten sonra verildi.",
    "<b>SMS_received karar anında bilinmeyebilir:</b> aşırı rezervasyon kararı randevu verilirken alınır, SMS ise sonradan gönderilir. Modele giren SMS bilgisi bu yüzden hafif zamansal sızıntı adayıdır; "
    "modelsiz politikayı (sabit oran, newsvendor) etkilemez, Σp ve eşik yollarını etkileyebilir.",
@@ -375,7 +378,7 @@ P("Yapay zekâ aracı olarak <b>Claude (Claude Code)</b> kullanılmıştır: def
 
 # ================= EK =================
 H1("Ek B · Power BI panosu (OLAP görünümü)")
-P("Pano (<i>BSM429_b1_pano.pbix</i>) üç sayfadır: <b>1 · Veri anlayışı</b> (kartlar: 110.522 randevu, 22.314 gelmeyen, %20,2 oran; bekleme grubu, mahalle ve yaş grafikleri; Gender, Scholarship, SMS_received ve bolme dilimleyicileri), "
+P("Pano (<i>BSM429_b1_pano.pbix</i>) üç sayfadır: <b>1 · Veri anlayışı</b> (kartlar: 110.522 randevu, 22.314 gelmeyen, %20,2 oran (temizlenmiş veri; ham veride 110.527 satır, silinen 5 satır); bekleme grubu, mahalle ve yaş grafikleri; Gender, Scholarship, SMS_received ve bolme dilimleyicileri), "
   "<b>2 · Pivot / OLAP</b> ve <b>3 · Karar tablosu ve kümeler</b>. OLAP işlemleri: dilimleyiciler <i>dilim</i> (slice), en kalabalık 10 mahalle filtresi ve gün sütunu <i>zar</i> (dice), matristeki toplam satırı ve sütunu <i>yuvarlama</i> (roll-up) sağlar.")
 IMG("pano_pivot.jpg", 13.5, "Şekil B1. Pivot / OLAP sayfası: en kalabalık 10 mahallede gelmeme oranı, haftanın gününe göre (Power BI ekran görüntüsü).")
 P("<b>Okuma:</b> bu 10 mahallede genel gelmeme oranı %20,1'dir. ITARARÉ (%26,3) ve JESUS DE NAZARETH (%24,4) en yüksek, SANTA MARTHA (%15,8) ve JARDIM DA PENHA (%16,3) en düşüktür. Mahalleler arası fark (%15,8–26,3) gün farkından büyüktür; "
