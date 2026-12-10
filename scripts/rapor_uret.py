@@ -70,7 +70,7 @@ st.append(Paragraph("Hastane Randevu No-show Tahmini", S["k1"])); SP(8)
 st.append(Paragraph("Varyant b1 · Aşırı Rezervasyon", S["k2"])); SP(60)
 st.append(Paragraph("Sakarya Üniversitesi", S["k3"]))
 st.append(Paragraph("Grup: Aghakhan Aghayev (G231210556) · Baran Yeşilyurt (G231210078) · Hakan Efe Tüysüz (B231210098)", S["k3"])); SP(50)
-st.append(Paragraph("<b>Colab defteri:</b> https://colab.research.google.com/drive/1PynKYdpX3c5MfjkXkIaL3L1AQxBDmu1H", S["c"]))
+st.append(Paragraph("<b>Colab defteri:</b> https://colab.research.google.com/drive/14HS_z3PUJEJPwnNOMFsn8lQpR4x1aBep", S["c"]))
 st.append(Paragraph("<b>Veri:</b> Kaggle, Medical Appointment No Shows (KaggleV2-May-2016.csv, 110.527 satır × 14 sütun)", S["c"]))
 st.append(PageBreak())
 
