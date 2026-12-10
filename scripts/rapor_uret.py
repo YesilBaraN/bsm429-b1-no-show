@@ -70,7 +70,7 @@ st.append(Paragraph("Hastane Randevu No-show Tahmini", S["k1"])); SP(8)
 st.append(Paragraph("Varyant b1 · Aşırı Rezervasyon", S["k2"])); SP(60)
 st.append(Paragraph("Sakarya Üniversitesi", S["k3"]))
 st.append(Paragraph("Grup: Aghakhan Aghayev (G231210556) · Baran Yeşilyurt (G231210078) · Hakan Efe Tüysüz (B231210098)", S["k3"])); SP(50)
-st.append(Paragraph("<b>Colab defteri:</b> https://colab.research.google.com/drive/14HS_z3PUJEJPwnNOMFsn8lQpR4x1aBep", S["c"]))
+st.append(Paragraph("<b>Colab defteri:</b> https://colab.research.google.com/drive/1hTcRCf0ihVqDXqqoIR_7EUGTNcu-1hhv", S["c"]))
 st.append(Paragraph("<b>Veri:</b> Kaggle, Medical Appointment No Shows (KaggleV2-May-2016.csv, 110.527 satır × 14 sütun)", S["c"]))
 st.append(PageBreak())
 
@@ -261,12 +261,12 @@ T([["Yol", "En iyisi", "Boşa", "Yer bulamayan", "Toplam maliyet"],
    ["Yol 1 · eğitimden oran", "r = 1,253 (ortalamaya göre)", "173", "172", "517"],
    ["Ek · beklenen gelmeyen Σp", "ağaç / lojistik", "144 / 261", "167 / 263", "478 / 787"],
    ["<b>Yol 1 · newsvendor (SEÇİLEN)</b>", "<b>o = 0,807 → 12,4 randevu / 10 yer</b>", "282", "95", "<b>472</b>"]], [4.6, 5.0, 2.0, 2.6, 2.4])
-IMG("karar.png", 14.5, "Şekil 4. Politikaların toplam maliyeti (c1 = 1, c2 = 2; 27 test günü). Tam tablo (49 satır) Colab defterinde ve karar_tablosu.csv dosyasında.")
+IMG("karar.png", 14.5, "Şekil 4. Politikaların toplam maliyeti (c1 = 1, c2 = 2; 27 test günü). Tam tablo (50 satır) Colab defterinde ve karar_tablosu.csv dosyasında.")
 H2("Seçilen politika ve gerekçesi")
 P("<b>Newsvendor kuralı</b> seçildi: slot sayısı K = N × o; o, eğitim günlerinde \"gelen / randevu\" oranının c2/(c1 + c2) = %66,7'lik yüzdeliğidir (0,807 → her 10 yere ≈ 12,4 randevu). Hastayı kapıda bırakmak boş slottan iki kat pahalı olduğu için ortalama kadar değil, biraz temkinli randevu veriyoruz. Oran test verisine bakılmadan eğitim günlerinden hesaplanıyor ve hasta bazında tahmin yapmıyor (adalet riski yok). Test günlerinde maliyet <b>472</b> (boşa 282 + yer bulamayan 95 × 2): taban 4.463 → ≈ %89 azalma. "
   "Neden model tabanlı bir politika değil? Test kümesinde günde ortalama ≈ 820 randevu var (medyan 864; en küçük gün bir Cumartesi, 5 randevu) ve günlük gelmeme oranı hep ≈ %20 (27 günde 0,16–0,23). Model hastayı tek tek ayırt etse bile günlük toplamı pek değiştirmiyor; en iyi model tabanlı politika (Σp, ağaç, 478) newsvendordan (472) iyi değil. "
   "<b>İlk seçtiğimiz \"eğitimden oran\" (r = 1,253; 517) neden bırakıldı?</b> Maliyetten bağımsızdır: c2 yükselince çöküyor ve zaman bölmesinde kötüleşiyor (aşağıda). Dört bölmede newsvendor 425–557, eğitimden oran 517–613: her bölmede newsvendor daha iyi.")
-H2("c2 duyarlılığı (49 satırlık güncel tablo + newsvendor)")
+H2("c2 duyarlılığı (50 satırlık güncel tablo, seçilen newsvendor dahil)")
 T([["c2 (c1 = 1)", "Eğitimden oran r = 1,253", "Newsvendor (SEÇİLEN)", "Σp ağaç", "En iyi sabit oran"],
    ["1", "345", "345", "311", "636 (10→13)"], ["2", "517", "472", "478", "797 (10→12)"],
    ["3", "689", "524", "645", "803 (10→12)"], ["5", "1.033", "629", "979", "815 (10→12)"]], [2.4, 3.6, 3.0, 2.6, 4.2])
@@ -383,15 +383,15 @@ P("Pano (<i>BSM429_b1_pano.pbix</i>) üç sayfadır: <b>1 · Veri anlayışı</b
 IMG("pano_pivot.jpg", 13.5, "Şekil B1. Pivot / OLAP sayfası: en kalabalık 10 mahallede gelmeme oranı, haftanın gününe göre (Power BI ekran görüntüsü).")
 P("<b>Okuma:</b> bu 10 mahallede genel gelmeme oranı %20,1'dir. ITARARÉ (%26,3) ve JESUS DE NAZARETH (%24,4) en yüksek, SANTA MARTHA (%15,8) ve JARDIM DA PENHA (%16,3) en düşüktür. Mahalleler arası fark (%15,8–26,3) gün farkından büyüktür; "
   "tek tek hücreler (ör. ITARARÉ perşembe %30,4) az randevuya dayandığı için oynaktır. Cumartesi bu 10 mahallede görünmez, çünkü o gün neredeyse hiç randevu yoktur. "
-  "<b>Not:</b> karar tablosu sayfası <i>karar_tablosu.csv</i>'yi (49 satır) gösterir; seçilen newsvendor politikası (472) yalnız defterin 7b hücresindedir, panoda yoktur.")
+  "<b>Not:</b> karar tablosu sayfası <i>karar_tablosu.csv</i>'den beslenir; seçilen newsvendor politikası (472) bu CSV'nin ilk satırıdır (defter hücre 7b).")
 H1("Ek A · Sızıntı denetimi (10 soru)")
 T([["#", "Soru", "Cevap"],
    ["1", "train_test_split ilk veri dokunuşu mu?", "Evet; öncesinde yalnız salt-bakma EDA ve satır bazlı kurallar (öğrenme yok). Doldurma/ölçekleme/kodlama bölmeden sonra, Pipeline içinde."],
    ["2", "Ön işleme Pipeline içinde mi?", "Evet. Elle fit_transform yalnız eğitimden çıkan mahalle profilinde (denetimsiz kümeleme)."],
    ["3", "Hedeften/sonrasından türeyen sütun var mı?", "Hayır. Öznitelikler yalnız randevu alınırken bilinen bilgiler."],
    ["4", "Ölçüt doğruluk mu?", "Hayır: duyarlılık, kesinlik, PR-AUC ve toplam maliyet; hangi hata pahalı yazıldı."],
-   ["5", "Üç yol aynı test kümesinde, tek tabloda, tabanla mı?", "Evet (49 satırlık karar tablosu)."],
-   ["6", "Karar tablosu pakette, seçim onunla savunuldu mu?", "Evet (karar_tablosu.csv ve defter hücre 7b, bölüm 6b)."],
+   ["5", "Üç yol aynı test kümesinde, tek tabloda, tabanla mı?", "Evet (50 satırlık karar tablosu)."],
+   ["6", "Karar tablosu pakette, seçim onunla savunuldu mu?", "Evet (seçilen politika karar_tablosu.csv'nin ilk satırı; defter hücre 7b, bölüm 6b)."],
    ["7", "Kümeler tek cümleyle tarif edildi, k gerekçeli mi?", "Evet (bölüm 7)."],
    ["8", "Anomali uygulandı mı?", "Evet (bölüm 8)."],
    ["9", "Ağaçtan kural insan diline çevrildi mi?", "Evet (bölüm 5.3, derinlik-5 ağaçtan)."],

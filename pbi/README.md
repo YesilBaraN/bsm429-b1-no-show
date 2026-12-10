@@ -8,7 +8,7 @@ Kodlama: **UTF-8 (BOM'lu)** → Power BI'da *Dosya kaynağı: 65001 UTF-8* seçi
 |---|---:|---|
 | `veri_temiz.csv` | **110.522** × 19 | `ozellik_turet(ham)` çıktısı: türetilmiş sütunlar + hedef + bölme etiketi |
 | `mahalle_kumeleri.csv` | **74** × 8 | Mahalle profili (yalnız **eğitim** kümesinden, ≥ 100 randevulu mahalleler) + k-means küme etiketi (k = 2, defterdeki `K_SECILEN`) |
-| `karar_tablosu.csv` | **49** × 4 | Defterin ürettiği 📎 karar tablosu (c₁ = 1, **c₂ = 2**), maliyete göre sıralı |
+| `karar_tablosu.csv` | **50** × 4 | Defterin ürettiği 📎 karar tablosu (c₁ = 1, **c₂ = 2**), maliyete göre sıralı; **ilk satır seçilen newsvendor politikası (472)** |
 
 *(Dosyalar karar-sonrası 2. koşudan; ilk koşunun kopyası `_yedek/pbi_ilk-kosu/`.)*
 

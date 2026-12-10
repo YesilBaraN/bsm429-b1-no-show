@@ -1,4 +1,8 @@
-# SONUÇLAR — BSM 429 b1 · Gerçek veri ilk koşu (21.11.2026)
+# SONUÇLAR — BSM 429 b1 · kayıt dosyası
+
+> **Nasıl okunur:** GÜNCEL sayılar yalnızca iki bölümdedir: "🆕 10 Aralık 2026" ve "⭐ GÜNCEL KOŞU". "🗄 ARŞİV" başlığından sonraki her şey
+> 21.11.2026 **ilk koşunun** kaydıdır; oradaki sayılar, `TODO` ve "grup onayı bekliyor" ifadeleri o günün durumudur ve **güncel değildir**
+> (teslim defterlerinde `TODO` kalmadı; kararlar ve gerekçeler dolu). Rapor ve sunum güncel bölümlere dayanır.
 
 > Bu dosyadaki **her sayı** `BSM429_b1_noshow_defter.ipynb` çıktısından ya da aşağıda "ek deney" diye işaretlenen
 > betik çıktısından kopyalanmıştır; uydurma sayı yoktur. Hücre göndermeleri defterdeki **`In [N]`** sıra numarasıdır
@@ -13,7 +17,7 @@
 
 # 🆕 10 Aralık 2026 — değerlendirme sonrası eklemeler (defter 31 kod hücresi, hepsi koştu, hata yok)
 
-Yeni defter hücreleri (sayılar defter çıktısından): **3.3b** saat dilimi · **5.3b** derinlik-5 ağacın yaprak kuralları · **7b** newsvendor · **7c** zamana göre karar tablosu · **7d** bölme türüne duyarlılık · **9b** Scholarship dahil/hariç. `karar_tablosu.csv` (49 satır) **değişmedi** (pbi kopyasıyla aynı).
+Yeni defter hücreleri (sayılar defter çıktısından): **3.3b** saat dilimi · **5.3b** derinlik-5 ağacın yaprak kuralları · **7b** newsvendor · **7c** zamana göre karar tablosu · **7d** bölme türüne duyarlılık · **9b** Scholarship dahil/hariç. `karar_tablosu.csv` bu eklemeler yapılırken 49 satırdı; sonra (10 Aralık, dış inceleme düzeltmesi) hücre 7b seçilen newsvendor satırını da tabloya ekleyip CSV'yi yeniden yazdı → **50 satır, ilk satır `SEÇİLEN · newsvendor (o = 0.8066)`: boşa 282 · yer 95 · toplam 472** (pbi kopyasıyla aynı). Defterin diğer hücrelerinin çıktıları değişmedi.
 
 - **Saat:** kayit_saati 6–21, tepe 07:00 (19.213 kayıt), %99,91'i 06:00–19:59 → saatler yerel mesai saati; dizgedeki `Z` yalnız biçim.
 - **Apriori:** sonucu yalnız {gelmedi} olan 5 kural (lift 1,786 · 1,587 · 1,455 · 1,366 · 1,180). Eski 1,999 lifti "SMS_received, gelmedi" birleşik sonucundandı.
@@ -52,7 +56,7 @@ Defter yeniden **hatasız** koştu (25/25 hücre, ≈ 40 sn); `TODO` işaretleri
 | lojistik regresyon | 0,0168 | 0,3606 | 0,0321 | 0,6628 | **0,3057** | 75 | 133 | 4388 | 17509 |
 | lojistik (ağırlıklı) | 0,5870 | 0,3112 | 0,4068 | 0,6680 | 0,3061 | 2620 | 5799 | 1843 | 11843 |
 
-**Karar tablosu (In[21]) — c₁ = 1, c₂ = 2, 49 satır** (`karar_tablosu.csv`, `pbi/karar_tablosu.csv`). Taban: boşa 4.463 · yer 0 · **toplam 4.463**.
+**Karar tablosu (In[21]) — c₁ = 1, c₂ = 2, 49 satır; hücre 7b'nin ardından CSV'de seçilen newsvendor satırıyla 50 satır** (`karar_tablosu.csv`, `pbi/karar_tablosu.csv`). Taban: boşa 4.463 · yer 0 · **toplam 4.463**.
 
 | # | Politika | Boşa | Yer bulamayan | Toplam (c₂ = 2) |
 |--:|---|---:|---:|---:|
@@ -95,6 +99,11 @@ Defter yeniden **hatasız** koştu (25/25 hücre, ≈ 40 sn); `TODO` işaretleri
 **Bekleyen:** `TODO` metinleri (grup/kullanıcı yazacak).
 
 ---
+
+# 🗄 ARŞİV — 21.11.2026 ilk koşu (karar öncesi; GÜNCEL DEĞİL)
+
+> Bu satırdan sonrası tarihsel kayıttır. Sayılar o günkü koşuya aittir (c₂ = 1, `Scholarship` modelde, `karar_tablosu.csv` 28 satır); `TODO` ve
+> "bekleyen" ifadeleri çözülmüştür. Güncel durum için yukarıdaki "🆕 10 Aralık" ve "⭐ GÜNCEL KOŞU" bölümlerine bakın.
 
 ## Düzeltmeler (G3)
 
@@ -337,7 +346,7 @@ Eşik 0,50'de model neredeyse hiç "gelmeyecek" demediği için bu tablo gruplar
 
 ---
 
-# Karar önerileri (G5) — grup onayı bekliyor
+# Karar önerileri (G5) — ARŞİV: grup onayı o tarihte bekleniyordu, kararlar sonradan verildi (güncel bölümlere bakın)
 
 > Aşağıdaki her madde: **ÖNERİ + gerekçe (yukarıdaki gerçek sayıya dayanarak)**. Defterdeki `TODO` yerinde duruyor; grup onaylayınca kendisi siler.
 
@@ -438,7 +447,7 @@ Karar tablosu hem politikayı hem eşiği **aynı test kümesinde** seçiyor (ka
 
 ---
 
-# Sızıntı denetimi (G6)
+# Sızıntı denetimi (G6) — ARŞİV (21.11 durumu; teslim defterinin sonundaki ✅ 10 soruluk liste güncel)
 
 `VERI_MADENCILIGI_PLAN.md` Bölüm 4'teki 10 soru, defter üzerinde kontrol edildi (hücre numaraları `In[N]`).
 
