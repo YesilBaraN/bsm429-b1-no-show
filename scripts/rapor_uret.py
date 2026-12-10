@@ -371,7 +371,7 @@ H1("Yapay zekâ kullanım beyanı")
 P("Yapay zekâ aracı olarak <b>Claude (Claude Code)</b> kullanılmıştır: defter iskeleti ve ön işleme Pipeline'ı, defterin gerçek veriyle çalıştırılması, ek deneyler "
   "(ağaç derinliği, tohum tekrarı, alternatif bölmeler), sonuç tablolarının derlenmesi, Power BI için CSV çıktıları ve bu raporun taslağı. <b>Kararları</b> (maliyet oranı, Scholarship'in modelden çıkarılması, "
   "parametre değerleri, seçilen politika) <b>kullanıcı vermiştir.</b> Üretilen kod sızıntı açısından hücre hücre okunmuş (aşağıdaki denetim) ve sonuçlar bağımsız iki ortamda (yerel Python 3.14 ve Colab Python 3.13) "
-  "tekrarlanmıştır: önceki sürümde sayısal çıktılar aynıdır, farklar yalnızca biçimdedir (Drive bağlama mesajı, sayı yazımı). Son eklenen deney hücreleri (5.3b, 7b, 7c, 7d, 9b) yalnızca yerelde çalıştırılmıştır.")
+  "tekrarlanmıştır: güncel Colab çalıştırmasında 54 hücrenin tamamı hatasız koşmuş, eşleşen 30 çıktı hücresinde sayılar aynıdır; farklar yalnızca biçimdedir (paket sürümü uyarısı, şekil metni, frozenset gösterimi, object/str).")
 
 # ================= EK =================
 H1("Ek B · Power BI panosu (OLAP görünümü)")
