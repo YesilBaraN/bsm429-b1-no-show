@@ -1,4 +1,4 @@
-# pbi/ — Power BI için hazır veri (Hakan Efe için)
+# pbi/ — Power BI için hazır veri
 
 `.pbix` dosyasını Claude yapmaz; bu klasördeki üç CSV Power BI'a doğrudan bağlanır.
 Hepsi defterin gerçek-veri koşusundan (`RASTGELE = 42`) üretildi; satır sayıları `SONUCLAR.md` ile tutuyor.

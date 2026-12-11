@@ -9,7 +9,7 @@ Durum: ✅ karşılığı var · ⚠ var ama not/yan iş · ❌ eksik
 | # | İstenen | Karşılık | Durum |
 |---|---|---|---|
 | A1 | Python defteri (.ipynb), çalıştırılabilir, bağlantılı | Colab defteri, 54 hücre, 0 hata; rapor kapağında Colab bağlantısı | ✅ |
-| A2 | Power BI raporu (.pbix) | `BSM429_b1_pano.pbix` (3 sayfa) | ⚠ karar tablosu sayfası hâlâ 49 satırlık eski CSV'de; Hakan yenileyecek |
+| A2 | Power BI raporu (.pbix) | `BSM429_b1_pano.pbix` (3 sayfa) | ✅ 10.12'de yenilendi: karar tablosu 50 satır, seçilen politika (472) dahil; Drive'a yüklendi |
 | A3 | PDF rapor, 10 adım sırasıyla | `rapor/BSM429_b1_rapor.pdf`, bölüm 1–10 sıralı | ✅ |
 | A4 | 10 dk sunum | 14 slayt, süreler toplamı 9:50 | ✅ |
 | A5 | Defter ekran görüntüsüyle değiştirilmemiş | Gerçek, çıktılı defter | ✅ |
@@ -82,10 +82,10 @@ Durum: ✅ karşılığı var · ⚠ var ama not/yan iş · ❌ eksik
 Kısıt yok yazmak ✗ yapılmadı · Sözlük atlamak ✗ · "Medyanla doldurdum" tek başına ✗ (gerekçeli) · Ölçekleyiciyi bölmeden önce uydurmak ✗ (Pipeline) · Hedeften türeyen sütun ✗ · Zaman serisini rastgele bölmek ✗ (zaman bölmesi de denendi) · Doğruluğu tek ölçüt yapmak ✗ · "Küme 2" demek ✗ · Neye güvenmiyorum boş ✗ · Açıklayamadığımız model ✗ · Çözüm yolu denememek ✗.
 
 ## G. Eksik / yapılacaklar (puana değil mantığa göre sıralı)
-1. ⚠ `.pbix` karar tablosu sayfası 49 satırlık eski CSV'de. Hakan: Power BI'da `pbi/karar_tablosu.csv`'yi Yenile. (Rapor/sunum sayıları zaten 472.)
-2. ⚠ Uzaktaki durum güncel değil: Drive'daki Colab defterinde hücre 7b'nin son satırı (CSV güncelleme) yok; GitHub'da bu turdaki değişiklikler yok; `paylasim_paketi` eski. Sayılar aynı, yalnız dosya farkı. Güncellemek için onay gerekir.
-3. ⚠ Teslimden önce Colab bağlantısına bir kez tıklayıp açıldığını doğrula.
+1. ✅ `.pbix` yenilendi (50 satır) ve Drive/GitHub'a gönderildi.
+2. ✅ Drive ve GitHub güncel (rapor, defter, sunum, pano, paylaşım paketi).
+3. ✅ Colab bağlantısı girişsiz açılıyor (kontrol edildi).
 4. Sunum provası: her üye kendi hücrelerini açıklayabilmeli ("rastgele hücre" kuralı, s. 6).
 5. Sistem işleri (kod kapsamı dışı): grup kodu, slot/onay formu, okul sisteminden teslim.
 
-**Sonuç:** Yönergenin tüm zorunlu maddeleri (10 adım, teslim paketi, b1 çözüm yolları ve ek çıktı, katalog soruları) karşılanıyor; ❌ yok. Kalanlar dosya senkronu ve sunum hazırlığı.
+**Sonuç:** Yönergenin tüm zorunlu maddeleri (10 adım, teslim paketi, b1 çözüm yolları ve ek çıktı, katalog soruları) karşılanıyor; ❌ yok. Kalanlar sunum provası ve sistem işleri.

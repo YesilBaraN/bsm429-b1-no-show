@@ -70,7 +70,7 @@ st.append(Paragraph("Hastane Randevu No-show Tahmini", S["k1"])); SP(8)
 st.append(Paragraph("Varyant b1 · Aşırı Rezervasyon", S["k2"])); SP(60)
 st.append(Paragraph("Sakarya Üniversitesi", S["k3"]))
 st.append(Paragraph("Grup: Aghakhan Aghayev (G231210556) · Baran Yeşilyurt (G231210078) · Hakan Efe Tüysüz (B231210098)", S["k3"])); SP(50)
-st.append(Paragraph("<b>Colab defteri:</b> https://colab.research.google.com/drive/1hTcRCf0ihVqDXqqoIR_7EUGTNcu-1hhv", S["c"]))
+st.append(Paragraph("<b>Colab defteri:</b> https://colab.research.google.com/drive/1fME4b-St0C5SfkfvQPmseAMentjhoc2h", S["c"]))
 st.append(Paragraph("<b>Veri:</b> Kaggle, Medical Appointment No Shows (KaggleV2-May-2016.csv, 110.527 satır × 14 sütun)", S["c"]))
 st.append(PageBreak())
 
@@ -367,7 +367,7 @@ H1("Grup içi iş bölümü")
 P("Çalışma ardışık üç bölüme ayrılmıştır (yönergenin 10 adımından ilk dokuzu üçer üçer):")
 T([["Üye", "Adımlar", "İçerik"],
    ["Aghakhan Aghayev (G231210556)", "1–3", "İş problemi ve başarı ölçütü · veri anlayışı · ön işleme"],
-   ["Baran Yeşilyurt (G231210078)", "4–6 (+ 6b)", "Birliktelik kuralları · sınıflandırma · değerlendirme · b1 karar tablosu (6b)"],
+   ["Baran Yeşilyurt (G231210078)", "4–6 (+ 6b)", "Birliktelik kuralları · sınıflandırma · değerlendirme · b1 karar tablosu (6b) · Power BI panosu (Ek B)"],
    ["Hakan Efe Tüysüz (B231210098)", "7–9", "Kümeleme · anomali tespiti · etik ve mahremiyet"]], [5.2, 2.4, 9.0])
 P("10. adım (sonuç ve \"neye güvenmiyorum\") ortak yazılmıştır. Sunumda her üye kendi bölümünü anlatır (slaytlarda \"Anlatan\" etiketi vardır).")
 H1("Yapay zekâ kullanım beyanı")
